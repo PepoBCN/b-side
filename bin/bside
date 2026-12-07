@@ -7,7 +7,7 @@
 #   bside stop | quit      turn the wallpaper off | quit the app
 #   bside pause|next|prev|mute|louder|quieter|wallpaper|screensaver|resume
 #   bside status           what's playing, as JSON
-#   bside vol 50 | dim 30 | screens all|main | fill on|off
+#   bside vol 50 | dim 30 | screens all|main|second | fill on|off
 APP="B-Side"
 running() { pgrep -f "$APP.app/Contents/MacOS" >/dev/null; }
 send() {

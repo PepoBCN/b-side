@@ -10,7 +10,7 @@ A free Mac app that plays a YouTube video, playlist or mix as your desktop wallp
 2. Plays the sound from the main screen only. The other screens follow the main one: same video, same second.
 3. Screensaver mode covers every screen, menu bar and Dock included. A click, a key or a deliberate move of the mouse drops back to wallpaper. A small nudge does not.
 4. Back to Chrome reopens the video in a normal tab where it had got to, playlist included.
-5. Control panel: now playing with thumbnail, seek bar, previous, play and next, mute and volume, dim, fill or fit, all screens or main only, recents and settings.
+5. Control panel: now playing with thumbnail, seek bar, previous, play and next, mute and volume, dim, fill or fit, all screens, main only or second only, recents and settings.
 6. Pauses itself when the Mac locks or the displays sleep (and on battery, if you switch that on), then carries on.
 7. Skips still-picture tracks in playlists and mixes (audio uploads with one album cover or photo), and tells you when a whole mix is like that.
 8. Paste a video or playlist link at any time, including while something plays, to switch to it. ⌘V anywhere in the panel does the same.
@@ -59,7 +59,7 @@ bside off              back to Chrome at the same second
 bside stop | quit      turn the wallpaper off | quit the app
 bside pause|next|prev|mute|louder|quieter|wallpaper|screensaver|resume
 bside status           what's playing, as JSON
-bside vol 50 | dim 30 | screens all|main | fill on|off
+bside vol 50 | dim 30 | screens all|main|second | fill on|off
 ```
 
 ## Building from source
