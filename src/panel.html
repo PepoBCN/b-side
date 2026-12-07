@@ -176,7 +176,7 @@ kbd { font: 10.5px ui-monospace, monospace; background: var(--faint); border-rad
   <div class="item"><label>Dim<span class="hint">Darkens the video so icons stay readable</span></label><input id="dim" type="range" min="0" max="80" style="width:120px"></div>
   <div class="item"><label for="fill">Fill the screen<span class="hint">Crops the edges instead of black bars</span></label><label class="switch"><input id="fill" type="checkbox" data-set="fill"><span></span></label></div>
   <div class="item"><label>Screens<span id="screens-hint" class="hint">Sound comes from the main screen</span></label>
-    <div class="seg" style="width:150px"><button id="sc-all" data-cmd="set:screens=all">All</button><button id="sc-main" data-cmd="set:screens=main">Main only</button></div></div>
+    <div class="seg" style="width:210px"><button id="sc-all" data-cmd="set:screens=all">All</button><button id="sc-main" data-cmd="set:screens=main">Main only</button><button id="sc-second" data-cmd="set:screens=second">Second</button></div></div>
 </div>
 
 <h2>Recent</h2>
@@ -281,8 +281,13 @@ window.render = function (s) {
   if (!busy($('dim'))) $('dim').value = s.settings.dim;
   document.querySelectorAll('[data-set]').forEach((el) => { el.checked = !!s.settings[el.dataset.set]; });
   $('idle-saver').value = String(s.settings.idleSaver);
-  $('sc-all').classList.toggle('sel', s.settings.screens !== 'main');
-  $('sc-main').classList.toggle('sel', s.settings.screens === 'main');
+  // 'second' with one screen connected plays on the main screen, so show it as Main only.
+  const scr = s.screens > 1 ? s.settings.screens : (s.settings.screens === 'second' ? 'main' : s.settings.screens);
+  $('sc-all').classList.toggle('sel', scr !== 'main' && scr !== 'second');
+  $('sc-main').classList.toggle('sel', scr === 'main');
+  $('sc-second').classList.toggle('sel', scr === 'second');
+  $('sc-second').hidden = s.screens < 2;
+  $('sc-second').parentElement.style.width = s.screens > 1 ? '210px' : '150px';
   $('screens-hint').textContent = s.screens > 1 ? s.screens + ' screens connected, sound from the main one' : 'One screen connected';
 
   const key = JSON.stringify(s.recents);

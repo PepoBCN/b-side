@@ -188,11 +188,20 @@ ObjC.registerSubclass({
   }
 });
 
+// Which screens get a player. Screen 0 carries the menu bar.
+// 'second': only the second screen, with the sound; falls back to the main one if there is just one.
+function screenIndices() {
+  const c = $.NSScreen.screens.count, out = [];
+  if (settings.screens === 'main') return [0];
+  if (settings.screens === 'second') return c > 1 ? [1] : [0];
+  for (let i = 0; i < c; i++) out.push(i);
+  return out;
+}
+
 function screenLayout() {
-  const s = $.NSScreen.screens, out = [];
-  const n = settings.screens === 'main' ? 1 : s.count;
-  for (let i = 0; i < n; i++) {
-    const f = s.objectAtIndex(i).frame;
+  const s = $.NSScreen.screens, out = [], idx = screenIndices();
+  for (let k = 0; k < idx.length; k++) {
+    const f = s.objectAtIndex(idx[k]).frame;
     out.push([f.origin.x, f.origin.y, f.size.width, f.size.height].join(','));
   }
   return out.join('|');
@@ -212,10 +221,9 @@ function build(force) {
   if (!force && now === layout) return;
   teardown();
   layout = now;
-  const s = $.NSScreen.screens;
-  const n = settings.screens === 'main' ? 1 : s.count;
-  for (let i = 0; i < n; i++) {
-    const frame = s.objectAtIndex(i).frame;
+  const s = $.NSScreen.screens, idx = screenIndices();
+  for (let i = 0; i < idx.length; i++) {
+    const frame = s.objectAtIndex(idx[i]).frame;
     const win = $.BSideWindow.alloc.initWithContentRectStyleMaskBackingDefer(frame, $.NSWindowStyleMaskBorderless, $.NSBackingStoreBuffered, false);
     win.releasedWhenClosed = false;
     win.setFrameDisplay(frame, true);
